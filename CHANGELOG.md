@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Fixed food and drink buttons that could stay grey after a stack unlocked or an item cooldown ended. The buttons and their macro icons now refresh when either state changes.
+
 ## 1.6.0
 
 - An item counts as stock, and may be restocked, whenever its own level requirement is one you already meet. The ten-level band that kept modest food and water out of the count is gone, so an innkeeper's food counts again.

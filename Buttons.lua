@@ -219,6 +219,9 @@ Buttons.water = NewButton("BestBiteWater", "water", -108)
 local events = CreateFrame("Frame")
 events:RegisterEvent("PLAYER_ENTERING_WORLD")
 events:RegisterEvent("BAG_UPDATE_DELAYED")
+-- An item can become usable again without a change to the bag contents.
+events:RegisterEvent("ITEM_LOCK_CHANGED")
+events:RegisterEvent("BAG_UPDATE_COOLDOWN")
 events:RegisterEvent("PLAYER_REGEN_ENABLED")
 events:SetScript("OnEvent", function(_, event)
 	if event == "BAG_UPDATE_DELAYED" then

@@ -738,6 +738,21 @@ COOLDOWNS[8766] = { 900, 300 }
 ns.Buttons:Update()
 Check("stock: an item on cooldown is passed over", Water() == "item:159", Water())
 
+-- A stack can become usable again without any change to the bag contents.
+Reset()
+Put(0, 1, 422, 2, true); Put(0, 2, 8766, 2)
+COOLDOWNS[8766] = { 900, 300 }
+Fire("BAG_UPDATE_DELAYED")
+Check("stock: temporarily unavailable items leave the buttons empty", Food() == nil and Water() == nil)
+
+BAGS[0][1].locked = false
+Fire("ITEM_LOCK_CHANGED", 0, 1)
+Check("stock: the food button recovers when the stack unlocks", Food() == "item:422", Food())
+
+COOLDOWNS[8766] = nil
+Fire("BAG_UPDATE_COOLDOWN")
+Check("stock: the water button recovers when the cooldown ends", Water() == "item:8766", Water())
+
 -- Emptying the bags clears the items, so a click does nothing rather than the wrong
 -- thing, but each button keeps its place and goes grey instead of vanishing.
 BAGS = {}
@@ -791,6 +806,14 @@ Check("icons: a /click food macro shows the best food", MACTION_TEXTURE[1] == "I
 Check("icons: a /click water macro shows the best water", MACTION_TEXTURE[2] == "Interface\\Icons\\Item8766", MACTION_TEXTURE[2])
 Check("icons: a macro that is not ours is left alone", MACTION_TEXTURE[3] == nil, tostring(MACTION_TEXTURE[3]))
 Check("icons: a spell button is left alone", MACTION_TEXTURE[4] == nil, tostring(MACTION_TEXTURE[4]))
+
+Put(0, 3, 159)
+COOLDOWNS[8766] = { 900, 300 }
+Fire("BAG_UPDATE_DELAYED")
+Check("icons: the drink macro shows the available fallback", MACTION_TEXTURE[2] == "Interface\\Icons\\Item159", MACTION_TEXTURE[2])
+COOLDOWNS[8766] = nil
+Fire("BAG_UPDATE_COOLDOWN")
+Check("icons: the drink macro shows the best drink again", MACTION_TEXTURE[2] == "Interface\\Icons\\Item8766", MACTION_TEXTURE[2])
 
 slash("icons")
 Check("icons: the toggle puts the macro's own icon back", MACTION_TEXTURE[1] ~= "Interface\\Icons\\Item422", MACTION_TEXTURE[1])
