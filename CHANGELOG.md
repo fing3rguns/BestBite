@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.6.1
 
 - Fixed food and drink buttons that could stay grey after a stack unlocked or an item cooldown ended. The buttons and their macro icons now refresh when either state changes.
 
